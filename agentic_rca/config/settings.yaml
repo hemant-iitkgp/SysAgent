@@ -1,0 +1,37 @@
+# Configuration for the Agentic RCA System
+
+# Paths to the OmniRCA dataset files
+dataset_paths:
+  metrics: 'data/datasets_complex/metrics.csv'
+  logs: 'data/datasets_complex/logs.csv'
+  traces: 'data/datasets_complex/traces.csv'
+  syscalls: 'data/datasets_complex/syscalls.csv'
+  labels: 'data/datasets_complex/labels/window_labels.csv'
+  labels_window: 'data/datasets_complex/labels/window_labels.csv'
+  labels_service_exposure: 'data/datasets_complex/labels/service_exposure.csv'
+  faults: 'data/datasets_complex/faults.csv'
+  architecture_pkl: 'data/datasets_complex/architecture.pkl'
+
+# Thresholds for the anomaly detector
+anomaly_detection:
+  # Time window to check for anomalies in seconds
+  monitoring_window_seconds: 60
+  
+  # Anomaly score threshold for the Isolation Forest model.
+  # This value was determined by our find_optimal_threshold.py analysis.
+  anomaly_score_threshold: 0.15
+  
+  # We will keep the static latency threshold as a secondary check
+  latency_ms_threshold: 1000.0
+
+# Add this new 'agent' section to your existing config file
+
+agent:
+  # The model to use for the agent's reasoning. gpt-4o is a strong choice.
+  model_name: "gpt-4o"
+  
+  # The maximum number of steps the agent can take in an investigation
+  max_steps: 10
+  
+  # The file containing the master prompt for the agent
+  master_prompt_path: "src/agent/master_prompt.txt"
